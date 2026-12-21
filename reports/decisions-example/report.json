@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "metadata": {
+    "reference": {
+      "origin": "Hand-written synthetic values. No R package or statistical method produced them.",
+      "versions": {
+        "reference": "none (synthetic)",
+        "candidate": "none (synthetic)"
+      },
+      "sha256": {
+        "settings.json": "c9fc1db92b46f0a73007fe29d020e0eeae5ef983442c07352ea29dd1871bf6b9",
+        "reference.csv": "d5039c7a8d331f47af169ac7c1cddd32a3a124298750682de6d850805236b3db",
+        "candidate.csv": "58a27cdfa95869c5f57e169955ae87f5b0454b8178c1f0479c2d94e6075f3781"
+      }
+    },
+    "settings": {
+      "provenance": "provenance.json",
+      "reference": "reference.csv",
+      "candidate": "candidate.csv",
+      "id_column": "id",
+      "rationale": "Hand-picked values that separate the two kinds of failure. The tolerance is not a recommendation.",
+      "comparisons": [
+        {
+          "name": "Changed call within tolerance",
+          "reference_column": "changed_call",
+          "candidate_column": "changed_call",
+          "threshold": 0.05,
+          "missing": "exclude_matching",
+          "tolerance": {
+            "atol": 1e-08,
+            "rtol": 0.0
+          },
+          "required": [
+            "numerical",
+            "decisions"
+          ]
+        },
+        {
+          "name": "Numerical miss with equal calls",
+          "reference_column": "numerical_miss",
+          "candidate_column": "numerical_miss",
+          "threshold": 0.05,
+          "missing": "reject",
+          "tolerance": {
+            "atol": 1e-08,
+            "rtol": 0.0
+          },
+          "required": [
+            "numerical",
+            "decisions"
+          ]
+        }
+      ]
+    },
+    "python_version": "3.11.18",
+    "numpy_version": "2.4.6",
+    "decisions_sha256": "6026c2bc885c6bbd118786044fba2efd72622fdd14db198240181188e907b586",
+    "comparator_sha256": "2cb19ddb4c176262ed2b61c94e7f4581611020855a9a16945b676c9b56a323a2"
+  },
+  "comparisons": [
+    {
+      "name": "Changed call within tolerance",
+      "passed": true,
+      "reference_shape": [
+        6
+      ],
+      "actual_shape": [
+        6
+      ],
+      "tolerance": {
+        "atol": 1e-08,
+        "rtol": 0.0,
+        "equal_nan": true
+      },
+      "total": 6,
+      "finite_pairs": 5,
+      "mismatches": 0,
+      "max_absolute_error": 1.999999957313925e-10,
+      "max_relative_error": 3.999999922627849e-09,
+      "examples": [],
+      "matched_nan_pairs": 1,
+      "matched_infinity_pairs": 0,
+      "failed_ids": []
+    },
+    {
+      "name": "Numerical miss with equal calls",
+      "passed": false,
+      "reference_shape": [
+        6
+      ],
+      "actual_shape": [
+        6
+      ],
+      "tolerance": {
+        "atol": 1e-08,
+        "rtol": 0.0,
+        "equal_nan": false
+      },
+      "total": 6,
+      "finite_pairs": 6,
+      "mismatches": 2,
+      "max_absolute_error": 0.009999999999999953,
+      "max_relative_error": 0.050000000000000044,
+      "examples": [
+        {
+          "index": [
+            1
+          ],
+          "reference": 0.02,
+          "actual": 0.021
+        },
+        {
+          "index": [
+            4
+          ],
+          "reference": 0.4,
+          "actual": 0.41
+        }
+      ],
+      "matched_nan_pairs": 0,
+      "matched_infinity_pairs": 0,
+      "failed_ids": [
+        "f2",
+        "f5"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "name": "Changed call within tolerance",
+      "rule": "value < threshold",
+      "threshold": 0.05,
+      "missing": "exclude_matching",
+      "compared": 5,
+      "excluded_missing_ids": [
+        "f6"
+      ],
+      "one_sided_missing_ids": [],
+      "reference_calls": 3,
+      "candidate_calls": 2,
+      "reference_only_ids": [
+        "f3"
+      ],
+      "candidate_only_ids": [],
+      "nearest": {
+        "reference": {
+          "below": {
+            "value": 0.0499999999,
+            "ids": [
+              "f2",
+              "f3"
+            ]
+          },
+          "at_or_above": {
+            "value": 0.05,
+            "ids": [
+              "f4"
+            ]
+          }
+        },
+        "candidate": {
+          "below": {
+            "value": 0.0499999999,
+            "ids": [
+              "f2"
+            ]
+          },
+          "at_or_above": {
+            "value": 0.05,
+            "ids": [
+              "f4"
+            ]
+          }
+        }
+      },
+      "passed": false,
+      "required": [
+        "numerical",
+        "decisions"
+      ]
+    },
+    {
+      "name": "Numerical miss with equal calls",
+      "rule": "value < threshold",
+      "threshold": 0.05,
+      "missing": "reject",
+      "compared": 6,
+      "excluded_missing_ids": [],
+      "one_sided_missing_ids": [],
+      "reference_calls": 3,
+      "candidate_calls": 3,
+      "reference_only_ids": [],
+      "candidate_only_ids": [],
+      "nearest": {
+        "reference": {
+          "below": {
+            "value": 0.02,
+            "ids": [
+              "f2",
+              "f3"
+            ]
+          },
+          "at_or_above": {
+            "value": 0.3,
+            "ids": [
+              "f4"
+            ]
+          }
+        },
+        "candidate": {
+          "below": {
+            "value": 0.021,
+            "ids": [
+              "f2"
+            ]
+          },
+          "at_or_above": {
+            "value": 0.3,
+            "ids": [
+              "f4"
+            ]
+          }
+        }
+      },
+      "passed": true,
+      "required": [
+        "numerical",
+        "decisions"
+      ]
+    }
+  ]
+}

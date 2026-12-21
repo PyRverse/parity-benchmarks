@@ -58,6 +58,13 @@ def compare_arrays(
     Empty arrays with the same shape pass as a structural check only. Matching
     signed infinities pass. NaNs match only when explicitly allowed by the policy.
     """
+    return _compare(reference, actual, name=name, tolerance=tolerance)[0]
+
+
+def _compare(
+    reference: ArrayLike, actual: ArrayLike, *, name: str, tolerance: Tolerance
+) -> tuple[dict[str, Any], NDArray[np.bool_]]:
+    """Return the report of compare_arrays and the mask of mismatched positions."""
     ref, got = _numeric(reference), _numeric(actual)
     result: dict[str, Any] = {
         "name": name,
@@ -74,7 +81,7 @@ def compare_arrays(
     }
     if ref.shape != got.shape:
         result["reason"] = "shape mismatch; broadcasting is disabled"
-        return result
+        return result, np.ones(ref.shape, dtype=bool)
 
     finite = np.isfinite(ref) & np.isfinite(got)
     same_inf = np.isinf(ref) & (ref == got)
@@ -124,7 +131,7 @@ def compare_arrays(
                 "actual": float(got[index]),
             }
         )
-    return result
+    return result, bad
 
 
 def compare_tables(

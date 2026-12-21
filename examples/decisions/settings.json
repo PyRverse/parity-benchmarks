@@ -1,0 +1,39 @@
+{
+  "provenance": "provenance.json",
+  "reference": "reference.csv",
+  "candidate": "candidate.csv",
+  "id_column": "id",
+  "rationale": "Hand-picked values that separate the two kinds of failure. The tolerance is not a recommendation.",
+  "comparisons": [
+    {
+      "name": "Changed call within tolerance",
+      "reference_column": "changed_call",
+      "candidate_column": "changed_call",
+      "threshold": 0.05,
+      "missing": "exclude_matching",
+      "tolerance": {
+        "atol": 1e-08,
+        "rtol": 0.0
+      },
+      "required": [
+        "numerical",
+        "decisions"
+      ]
+    },
+    {
+      "name": "Numerical miss with equal calls",
+      "reference_column": "numerical_miss",
+      "candidate_column": "numerical_miss",
+      "threshold": 0.05,
+      "missing": "reject",
+      "tolerance": {
+        "atol": 1e-08,
+        "rtol": 0.0
+      },
+      "required": [
+        "numerical",
+        "decisions"
+      ]
+    }
+  ]
+}

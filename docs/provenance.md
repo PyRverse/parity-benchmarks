@@ -14,6 +14,9 @@ The generator stores no local executable path or user name. Generation uses no r
 numbers, so no random seed is needed. Hash checks detect fixture/source changes;
 they are not a cryptographic attestation of who ran the calculation.
 
+The values in [`examples/decisions`](../examples/decisions) were written by hand
+to exercise the decision report. No R package or statistical method produced them.
+
 Reference behavior was checked against official R documentation:
 
 - [Arithmetic mean](https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html).
