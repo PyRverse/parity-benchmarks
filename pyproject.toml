@@ -16,6 +16,7 @@ dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
 
 [project.scripts]
 pyrverse-parity = "pyrverse_parity.example:main"
+pyrverse-parity-decisions = "pyrverse_parity.decisions:main"
 
 [tool.setuptools.packages.find]
 where = ["python"]

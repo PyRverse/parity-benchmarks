@@ -30,6 +30,38 @@ failed positions are retained, with a total mismatch count. Extreme absolute err
 can overflow to Infinity; scaled comparisons still avoid accepting an overflowed
 difference solely because its tolerance also overflowed.
 
+## Adjusted probabilities and decisions
+
+`compare_decisions` is optional. `compare_arrays`, `compare_tables` and their exit
+behavior are unchanged. It needs:
+
+- unique string IDs in the same order on both sides;
+- finite probabilities in [0, 1];
+- a threshold in (0, 1], applied as `value < threshold`, so a value equal to it is
+  not a call;
+- a missing-value policy. `reject` raises for any missing value.
+  `exclude_matching` leaves out and lists rows missing on both sides. A row missing
+  on one side fails both comparisons.
+
+Invalid input raises `ValueError` rather than producing a report. The numerical
+result lists every ID outside tolerance and the maximum errors. The decision
+result lists calls made by only one side and the nearest value on each side of the
+threshold with all tied IDs. Read the nearest values before treating equal calls
+as strong evidence: if none lies close to the threshold, the calls were barely
+tested.
+
+`pyrverse-parity-decisions SETTINGS` reads two CSV files. Empty cells and `NA` are
+missing. The [example settings](../examples/decisions/settings.json) show every
+field. `required` names the parts, `numerical`, `decisions` or both (the default),
+that set the overall status and exit code. A failed optional part is still shown.
+
+The provenance file must record an origin, upstream versions and SHA-256 hashes of
+the settings, reference and candidate files. A changed or unlisted file stops the
+run before any report is written. The hashes detect changes. They do not prove who
+produced a file or that the versions are correct. No R is needed.
+
+## Further checks
+
 For actual scientific methods, also evaluate:
 
 - P-values, adjusted p-values, confidence intervals, effect sizes, and decisions near

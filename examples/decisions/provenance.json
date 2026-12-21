@@ -1,0 +1,12 @@
+{
+  "origin": "Hand-written synthetic values. No R package or statistical method produced them.",
+  "versions": {
+    "reference": "none (synthetic)",
+    "candidate": "none (synthetic)"
+  },
+  "sha256": {
+    "settings.json": "c9fc1db92b46f0a73007fe29d020e0eeae5ef983442c07352ea29dd1871bf6b9",
+    "reference.csv": "d5039c7a8d331f47af169ac7c1cddd32a3a124298750682de6d850805236b3db",
+    "candidate.csv": "58a27cdfa95869c5f57e169955ae87f5b0454b8178c1f0479c2d94e6075f3781"
+  }
+}

@@ -46,6 +46,7 @@ for reference generation, not the Python implementation.
 - Numeric tables with named columns and explicit, unique row IDs.
 - Explicit absolute/relative tolerances for each comparison.
 - NaN policy, signed infinity matching, and finite error summaries.
+- Optional decision comparison at a strict threshold, separate from tolerances.
 - Strict JSON reports and readable Markdown summaries.
 - Dataset, generator, output, and session hashes checked before each example run.
 - Fast pytest checks and a small Python CI matrix.
@@ -67,6 +68,21 @@ Those example tolerances are not scientific recommendations. Read the
 more than matching point estimates: test p-values, convergence, test decisions,
 edge cases, and statistical assumptions.
 
+### Adjusted probabilities and decisions
+
+A small numerical difference can change a call at a threshold, and a large one can
+leave every call alone. `compare_decisions` reports the two separately, and
+`pyrverse-parity-decisions` runs it from recorded files:
+
+```bash
+pyrverse-parity-decisions examples/decisions/settings.json --output reports/latest
+```
+
+This synthetic example **exits 1 on purpose**. Its first comparison changes a call
+within tolerance and its second misses the tolerance with equal calls. See the
+[archived report](reports/decisions-example/summary.md) and the
+[settings guide](docs/validation.md#adjusted-probabilities-and-decisions).
+
 ## Repository map
 
 | Path | Purpose |
@@ -75,6 +91,7 @@ edge cases, and statistical assumptions.
 | `python/` | Comparison/report code and NumPy example |
 | `datasets/` | Small original synthetic datasets |
 | `comparisons/` | Explicit comparison configuration |
+| `examples/decisions/` | Synthetic adjusted-probability comparison |
 | `reports/` | Example report; local runs are ignored |
 | `docs/` | Scientific validation and licensing notes |
 | `tests/` | Numerical, structural, provenance, and CLI tests |
