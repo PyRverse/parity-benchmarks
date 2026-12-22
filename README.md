@@ -7,6 +7,12 @@ The first example compares arithmetic means and sample variances on twelve synth
 datasets, including missing values, infinities, empty vectors, and constant data.
 It establishes no parity claim for an R package or production statistical method.
 
+## Install
+
+```bash
+python -m pip install pyrverse-parity==0.1.0rc1
+```
+
 ## Run the example
 
 Use Python 3.11 or later from the repository root:

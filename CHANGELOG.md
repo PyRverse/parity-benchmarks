@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0rc1
 
 - Array and table comparisons with explicit tolerances, strict shapes and row IDs,
   and JSON and Markdown reports.
