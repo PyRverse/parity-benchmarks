@@ -9,6 +9,20 @@ description = "Small, reproducible cross-language numerical comparisons"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yaoxiang Li" }]
+keywords = ["reproducibility", "numerical comparison", "testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
+]
 dependencies = ["numpy>=1.26,<3"]
 
 [project.optional-dependencies]
@@ -17,6 +31,12 @@ dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
 [project.scripts]
 pyrverse-parity = "pyrverse_parity.example:main"
 pyrverse-parity-decisions = "pyrverse_parity.decisions:main"
+
+[project.urls]
+Repository = "https://github.com/PyRverse/parity-benchmarks"
+Documentation = "https://github.com/PyRverse/parity-benchmarks#readme"
+Changelog = "https://github.com/PyRverse/parity-benchmarks/blob/main/CHANGELOG.md"
+Issues = "https://github.com/PyRverse/parity-benchmarks/issues"
 
 [tool.setuptools.packages.find]
 where = ["python"]

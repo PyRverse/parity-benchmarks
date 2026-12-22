@@ -24,7 +24,7 @@ pyrverse-parity --output reports/latest
 The command writes `reports/latest/report.json` and `reports/latest/summary.md`.
 It exits 1 for a comparison failure. Provenance or input errors also exit nonzero.
 Python-only checks use the committed fixture and do not need R. The checked-in
-[example report](reports/example/summary.md) records one actual local execution;
+[example report](https://github.com/PyRverse/parity-benchmarks/blob/main/reports/example/summary.md) records one actual local execution;
 fresh reports include your Python/NumPy versions and implementation hashes.
 
 To regenerate the reference using a locally installed R runtime:
@@ -64,7 +64,7 @@ assert result["passed"]
 ```
 
 Those example tolerances are not scientific recommendations. Read the
-[validation guide](docs/validation.md) before adding a method. Inference requires
+[validation guide](https://github.com/PyRverse/parity-benchmarks/blob/main/docs/validation.md) before adding a method. Inference requires
 more than matching point estimates: test p-values, convergence, test decisions,
 edge cases, and statistical assumptions.
 
@@ -80,8 +80,8 @@ pyrverse-parity-decisions examples/decisions/settings.json --output reports/late
 
 This synthetic example **exits 1 on purpose**. Its first comparison changes a call
 within tolerance and its second misses the tolerance with equal calls. See the
-[archived report](reports/decisions-example/summary.md) and the
-[settings guide](docs/validation.md#adjusted-probabilities-and-decisions).
+[archived report](https://github.com/PyRverse/parity-benchmarks/blob/main/reports/decisions-example/summary.md) and the
+[settings guide](https://github.com/PyRverse/parity-benchmarks/blob/main/docs/validation.md#adjusted-probabilities-and-decisions).
 
 ## Repository map
 
@@ -96,7 +96,7 @@ within tolerance and its second misses the tolerance with equal calls. See the
 | `docs/` | Scientific validation and licensing notes |
 | `tests/` | Numerical, structural, provenance, and CLI tests |
 
-See [contribution guidance](CONTRIBUTING.md) and [provenance](docs/provenance.md).
+See [contribution guidance](https://github.com/PyRverse/parity-benchmarks/blob/main/CONTRIBUTING.md) and [provenance](https://github.com/PyRverse/parity-benchmarks/blob/main/docs/provenance.md).
 This repository's original framework, examples, and synthetic data use the
-[MIT license](LICENSE). Licenses for future reference implementations and datasets
+[MIT license](https://github.com/PyRverse/parity-benchmarks/blob/main/LICENSE). Licenses for future reference implementations and datasets
 must be assessed individually. PyRverse is an independent community effort.

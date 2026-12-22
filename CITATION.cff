@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+type: software
+title: "PyRverse parity benchmarks"
+authors:
+  - family-names: Li
+    given-names: Yaoxiang
+repository-code: "https://github.com/PyRverse/parity-benchmarks"
+license: MIT
